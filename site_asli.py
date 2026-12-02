@@ -3,7 +3,6 @@ import sqlite3
 import secrets
 from functools import wraps
 from datetime import datetime
-from flask import session, redirect, url_for, render_template_string
 from admin import admin
 
 from flask import (
@@ -26,46 +25,6 @@ UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 app = Flask(__name__)
-
-app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key")
-app.register_blueprint(admin)
-
-@app.route("/admin")
-def admin_panel():
-    if not session.get("is_admin"):
-        return redirect("/login")
-
-    return render_template_string("""
-    <html>
-    <head>
-        <title>Tabariyan City Admin</title>
-        <style>
-            body {
-                background: #101827;
-                color: white;
-                font-family: Arial;
-                text-align: center;
-                padding: 40px;
-            }
-            .box {
-                background: #1e293b;
-                padding: 25px;
-                border-radius: 15px;
-                max-width: 500px;
-                margin: auto;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="box">
-            <h1>🏙️ TABARIYAN CITY</h1>
-            <h2>Admin Panel</h2>
-            <p>خوش آمدی به پنل مدیریت</p>
-        </div>
-    </body>
-    </html>
-    """)
-
 
 app.secret_key = os.environ.get(
     "SECRET_KEY",
@@ -198,7 +157,7 @@ def init_db():
         """, (
             ADMIN_USERNAME,
             generate_password_hash(ADMIN_PASSWORD),
-            "مدیریت TABARIYAN LEGENDS"
+            "مدیریت PHONIX NOWSHAHR"
         ))
 
     con.commit()
@@ -220,18 +179,18 @@ body {
     margin:0;
     direction:rtl;
     font-family:Tahoma,Arial,sans-serif;
-    background:#071629;
-    color:white;
+    background:#24100a;
+    color:#fff3e8;
 }
 
 nav {
-    background:#0d2745;
+    background:linear-gradient(90deg,#8f1b08,#fc7703,#ffb12b);
     padding:15px;
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
     gap:12px;
-    border-bottom:2px solid #e63950;
+    border-bottom:2px solid #ff9a24;
 }
 
 nav a {
@@ -240,7 +199,7 @@ nav a {
     padding:8px;
 }
 
-nav a:hover { color:#ff5367; }
+nav a:hover { color:#ffd08a; }
 
 .container {
     max-width:1050px;
@@ -249,7 +208,8 @@ nav a:hover { color:#ff5367; }
 }
 
 .hero {
-    background:linear-gradient(135deg,#123d69,#a51f39);
+    background:linear-gradient(135deg,#6b1608,#fc7703,#ffb12b);
+    color:white;
     padding:35px 20px;
     text-align:center;
     border-radius:18px;
@@ -260,22 +220,23 @@ nav a:hover { color:#ff5367; }
 
 .card {
     background:#102b49;
+    color:white;
     border:1px solid #25496c;
     border-radius:14px;
     padding:20px;
     margin-bottom:18px;
 }
 
-h2 { color:#ff5367; }
+h2 { color:#ff9a24; }
 
 input,textarea,select {
     width:100%;
     padding:13px;
     margin:8px 0;
-    border:1px solid #31577e;
+    border:1px solid #a64b20;
     border-radius:8px;
-    background:#071629;
-    color:white;
+    background:#24100a;
+    color:#fff3e8;
     font-family:inherit;
 }
 
@@ -289,7 +250,7 @@ button,.btn {
     padding:12px 18px;
     border:0;
     border-radius:8px;
-    background:#e63950;
+    background:linear-gradient(135deg,#e33b12,#ff8a19);
     color:white;
     cursor:pointer;
     text-decoration:none;
@@ -297,7 +258,7 @@ button,.btn {
     margin:5px 0;
 }
 
-button:hover,.btn:hover { background:#bd263d; }
+button:hover,.btn:hover { background:#b92b0b; }
 
 .grid {
     display:grid;
@@ -307,6 +268,7 @@ button:hover,.btn:hover { background:#bd263d; }
 
 .player {
     background:#0b2038;
+    color:white;
     border:1px solid #294b6d;
     padding:18px;
     border-radius:12px;
@@ -327,19 +289,19 @@ button:hover,.btn:hover { background:#bd263d; }
 }
 
 .message {
-    background:#163858;
+    background:#4a1c0d;
     padding:12px;
     margin:9px 0;
     border-radius:10px;
     overflow-wrap:anywhere;
 }
 
-.message small { color:#a9c2d8; }
+.message small { color:#ffd0a3; }
 
 #messages {
     height:350px;
     overflow-y:auto;
-    background:#081a2d;
+    background:#170b08;
     padding:12px;
     border-radius:10px;
 }
@@ -352,7 +314,7 @@ video {
 }
 
 .flash {
-    background:#7c2535;
+    background:#85280d;
     padding:12px;
     border-radius:8px;
     margin:10px 0;
@@ -361,7 +323,7 @@ video {
 footer {
     text-align:center;
     padding:25px;
-    color:#9db3c9;
+    color:#e9b995;
 }
 
 @media(max-width:600px) {
@@ -405,7 +367,7 @@ def page(content, **context):
         <meta charset="UTF-8">
         <meta name="viewport"
               content="width=device-width, initial-scale=1">
-        <title>TABARIYAN LEGENDS</title>
+        <title>PHONIX NOWSHAHR</title>
         """ + STYLE + """
     </head>
     <body>
@@ -418,7 +380,7 @@ def page(content, **context):
             {% endwith %}
             {{body|safe}}
         </div>
-        <footer>TABARIYAN LEGENDS</footer>
+        <footer>PHONIX NOWSHAHR</footer>
     </body>
     </html>
     """, body=body)
@@ -560,7 +522,7 @@ def home():
 
     return page("""
     <div class="hero">
-        <h1>💙 TABARIYAN CITY ❤️</h1>
+        <h1>💙 PHONIX NOWSHAHR ❤️</h1>
         <h3>وب‌سایت رسمی تیم</h3>
         <p>قدرت، اتحاد و افتخار</p>
         <a class="btn" href="/players">بازیکنان</a>
@@ -773,20 +735,9 @@ def admin():
                 except sqlite3.IntegrityError:
                     flash("نام کاربری تکراری است.")
 
-        
-elif action == "change_goals":
-    username = request.form.get("username", "")
-    change = int(request.form.get("change", 0))
+        elif action == "update_stats":
+            username = request.form.get("username", "")
 
-    con.execute("""
-        UPDATE users
-        SET goals = MAX(0, goals + ?)
-        WHERE username=? AND is_admin=0
-    """, (change, username))
-
-    con.commit()
-    flash("تعداد گل تغییر کرد.")
-            
             try:
                 goals = max(0, int(request.form.get("goals", 0)))
                 assists = max(0, int(request.form.get("assists", 0)))
@@ -879,7 +830,7 @@ elif action == "change_goals":
     return page("""
     <div class="card">
         <h2>پنل مدیریت</h2>
-        <p>مدیریت TABARIYAN LEGENDS</p>
+        <p>مدیریت PHONIX NOWSHAHR</p>
     </div>
 
     <div class="card">
@@ -1012,7 +963,7 @@ def chat():
 
     return page("""
     <div class="card">
-        <h2>پیام‌رسان TABARIYAN LEGENDS</h2>
+        <h2>پیام‌رسان PHONIX NOWSHAHR</h2>
 
         <p>کاربر: {{username}}</p>
 
@@ -1626,7 +1577,7 @@ def too_large(error):
 
 if __name__ == "__main__":
     print("================================")
-    print("TABARIYAN LEGENDS")
+    print("PHONIX NOWSHAHR")
     print("http://127.0.0.1:5000")
     print("================================")
 
@@ -1637,3 +1588,4 @@ if __name__ == "__main__":
         debug=True,
         allow_unsafe_werkzeug=True
     )
+
